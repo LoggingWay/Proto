@@ -70,6 +70,27 @@ public sealed class GetLeaderBoardReply
     public long TotalRanked { get; set; }
 }
 
+// Best ranked parse of one of the user's characters on a duty with a job
+public sealed class MyRanking
+{
+    public CharacterInfo? Character { get; set; }
+    public uint CfcId { get; set; }
+    public uint JobId { get; set; }
+    // Encounter holding the best parse, for encounters/{id}/stats
+    public long EncounterId { get; set; }
+    public float Pscore { get; set; }
+    // Rank is among the same job, global rank among every job on the duty
+    public long Rank { get; set; }
+    public long TotalRanked { get; set; }
+    public long GlobalRank { get; set; }
+    public long GlobalTotalRank { get; set; }
+}
+
+public sealed class GetMyRankingsReply
+{
+    public List<MyRanking> Rankings { get; set; } = [];
+}
+
 public sealed class NewEncounterReply
 {
     public string JobId { get; set; } = string.Empty;
